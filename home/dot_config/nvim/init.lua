@@ -125,7 +125,7 @@ require('lazy').setup({
     end,
   },
 
-  -- Treesitter configurations and abstraction layer
+  -- Syntax-aware highlighting and text objects
   {
     'nvim-treesitter/nvim-treesitter',
     branch = 'main',
