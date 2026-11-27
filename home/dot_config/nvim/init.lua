@@ -199,7 +199,7 @@ require('lazy').setup({
         options = {
           transparent = true,
           styles = {
-            comments = "italic",
+            comments = 'italic',
           },
         },
       })
