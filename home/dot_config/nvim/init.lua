@@ -128,38 +128,47 @@ require('lazy').setup({
   -- Treesitter configurations and abstraction layer
   {
     'nvim-treesitter/nvim-treesitter',
-    branch = 'master',
+    branch = 'main',
+    lazy = false,
     dependencies = {
-      { 'nvim-treesitter/nvim-treesitter-textobjects', branch = 'master' },
+      {
+        'nvim-treesitter/nvim-treesitter-textobjects',
+        branch = 'main',
+        config = function()
+          require('nvim-treesitter-textobjects').setup({
+            select = { lookahead = true },
+          })
+          local select = require('nvim-treesitter-textobjects.select')
+          for keys, capture in pairs({
+            ['if'] = '@function.inner',
+            ['af'] = '@function.outer',
+            ['ic'] = '@class.inner',
+            ['ac'] = '@class.outer',
+          }) do
+            vim.keymap.set({ 'x', 'o' }, keys, function()
+              select.select_textobject(capture, 'textobjects')
+            end)
+          end
+        end,
+      },
     },
     build = ':TSUpdate',
     config = function()
-      require('nvim-treesitter.configs').setup({
-        ensure_installed = {
-          'bash',
-          'cmake',
-          'cpp',
-          'lua',
-          'markdown',
-          'markdown_inline',
-          'vim',
-          'vimdoc',
-        },
-        highlight = {
-          enable = true,
-        },
-        textobjects = {
-          select = {
-            enable = true,
-            lookahead = true,
-            keymaps = {
-              ['if'] = '@function.inner',
-              ['af'] = '@function.outer',
-              ['ic'] = '@class.inner',
-              ['ac'] = '@class.outer',
-            },
-          },
-        },
+      require('nvim-treesitter').install({
+        'bash',
+        'cmake',
+        'cpp',
+        'lua',
+        'markdown',
+        'markdown_inline',
+        'vim',
+        'vimdoc',
+      })
+      vim.api.nvim_create_autocmd('FileType', {
+        group = vim.api.nvim_create_augroup('UserTreesitter', {}),
+        callback = function(args)
+          pcall(vim.treesitter.start, args.buf)
+        end,
       })
     end,
   },
