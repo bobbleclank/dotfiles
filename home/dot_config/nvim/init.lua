@@ -136,14 +136,14 @@ require('lazy').setup({
     config = function()
       require('nvim-treesitter.configs').setup({
         ensure_installed = {
-          "bash",
-          "cmake",
-          "cpp",
-          "lua",
-          "markdown",
-          "markdown_inline",
-          "vim",
-          "vimdoc",
+          'bash',
+          'cmake',
+          'cpp',
+          'lua',
+          'markdown',
+          'markdown_inline',
+          'vim',
+          'vimdoc',
         },
         sync_install = false,
         auto_install = false,
